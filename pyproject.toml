@@ -20,6 +20,12 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/mys721tx/scQCsets"
+Repository = "https://github.com/mys721tx/scQCsets"
+Issues = "https://github.com/mys721tx/scQCsets/issues"
+"Gene lists" = "https://github.com/mys721tx/scQCsets-data"
+
 [tool.hatch.build.targets.sdist]
 include = ["src/scqcsets", "README.md", "LICENSE", "pyproject.toml"]
 

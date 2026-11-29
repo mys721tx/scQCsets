@@ -5,6 +5,9 @@
 scQCsets is a collection of genes for single-cell transcriptomics quality
 control.
 
+The gene lists come from
+[scQCsets-data](https://github.com/mys721tx/scQCsets-data).
+
 ## License
 
 [GNU General Public License, version 3](http://www.gnu.org/licenses/gpl-3.0.html)
