@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import hashlib
 import os
+import shutil
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.request
 from functools import lru_cache
 from pathlib import Path
@@ -23,6 +25,7 @@ DATA_RELEASE: str | None = "v0.1.0"
 DATA_SHA256: str | None = (
     "fd18fc7d1714eead18eb938d8bcc148be77a44d348233085fbf94bcbb8cd3443"
 )
+ATTEMPTS = 10
 RELEASE_URL = (
     "https://github.com/mys721tx/scQCsets-data/releases/download/"
     "{tag}/scQCsets-data-{tag}.tar.gz"
@@ -53,6 +56,41 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def fetch(url: str, path: Path) -> None:
+    """Download a URL to a path.
+
+    urllib reads a connection that closes early as a complete file. The
+    size is checked against the length the server announced. A short
+    transfer resumes with an HTTP range request.
+    """
+    path.write_bytes(b"")
+    total = None
+    for attempt in range(1, ATTEMPTS + 1):
+        have = path.stat().st_size
+        headers = {"Range": f"bytes={have}-"} if have else {}
+        try:
+            request = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(request, timeout=120) as response:
+                if response.status == 206:
+                    mode = "ab"
+                    total = int(response.headers["Content-Range"].rsplit("/", 1)[1])
+                else:
+                    mode = "wb"
+                    length = response.headers.get("Content-Length")
+                    total = int(length) if length else None
+                with open(path, mode) as handle:
+                    shutil.copyfileobj(response, handle)
+        except OSError:
+            if attempt == ATTEMPTS:
+                raise
+            time.sleep(attempt)
+            continue
+        if total is None or path.stat().st_size == total:
+            return
+        time.sleep(attempt)
+    raise OSError(f"{url} stopped at {path.stat().st_size} of {total} bytes")
+
+
 def extract(archive: Path, target: Path) -> None:
     """Extract a tarball without letting a member escape the target."""
     with tarfile.open(archive) as tar:
@@ -78,7 +116,7 @@ def download(tag: str, digest: str) -> Path:
     root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=root) as scratch:
         archive = Path(scratch) / "release.tar.gz"
-        urllib.request.urlretrieve(RELEASE_URL.format(tag=tag), archive)
+        fetch(RELEASE_URL.format(tag=tag), archive)
         if (got := sha256(archive)) != digest:
             raise OSError(f"release {tag} has sha256 {got}, expected {digest}")
         unpacked = Path(scratch) / "unpacked"
