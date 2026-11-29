@@ -7,7 +7,7 @@ name = "scqcsets"
 version = "0.0.1"
 description = "Single-cell quality-control gene lists for each reference genome."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "Yishen Miao" }]
@@ -19,9 +19,6 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 dependencies = ["pandas>=2.0", "pyyaml>=6.0"]
-
-[dependency-groups]
-dev = ["pytest>=8", "black>=24", "ruff>=0.6"]
 
 [project.urls]
 Homepage = "https://github.com/mys721tx/scQCsets"
@@ -37,6 +34,7 @@ packages = ["src/scqcsets"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 
 # Black formats. Ruff only lints.
 [tool.black]

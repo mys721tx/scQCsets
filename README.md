@@ -29,6 +29,19 @@ downloads it into a cache directory. `SCQCSETS_CACHE` moves the cache. To
 read a local scQCsets-data checkout instead, set `SCQCSETS_DATA` or pass
 `path`.
 
+## Development
+
+`requirements.txt` pins the dependencies for development and CI. Black
+formats the code. Ruff lints it. Run these checks from the repository
+root:
+
+```
+pip install -r requirements.txt
+black --check src tests
+ruff check src tests
+pytest --cov=scqcsets
+```
+
 ## License
 
 [GNU General Public License, version 3](http://www.gnu.org/licenses/gpl-3.0.html)
