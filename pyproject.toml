@@ -21,7 +21,7 @@ classifiers = [
 dependencies = ["pandas>=2.0", "pyyaml>=6.0"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "black>=24", "ruff>=0.6"]
 
 [project.urls]
 Homepage = "https://github.com/mys721tx/scQCsets"
@@ -38,5 +38,10 @@ packages = ["src/scqcsets"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+# Black formats. Ruff only lints.
+[tool.black]
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+# Black decides line length.
+ignore = ["E501"]
