@@ -1,30 +1,30 @@
 import pytest
+import yaml
 
-MANIFEST = """\
-references:
-  GCF_000001405.40__RefSeq-RS_2026_11:
-    organism: Homo sapiens
-    taxid: 9606
-    assembly:
-      accession: GCF_000001405.40
-      name: GRCh38.p14
-      aliases: [GCA_000001405.29, hg38]
-    annotation:
-      source: RefSeq
-      release: RS_2026_11
-    categories: [mito, hemoglobin]
-  GCA_000001405.29__Ensembl-116:
-    organism: Homo sapiens
-    taxid: 9606
-    assembly:
-      accession: GCA_000001405.29
-      name: GRCh38.p14
-      aliases: [GCF_000001405.40, hg38]
-    annotation:
-      source: Ensembl
-      release: "116"
-    categories: [mito]
-"""
+REFERENCES = {
+    "GCF_000001405.40__RefSeq-RS_2026_11": {
+        "organism": "Homo sapiens",
+        "taxid": 9606,
+        "assembly": {
+            "accession": "GCF_000001405.40",
+            "name": "GRCh38.p14",
+            "aliases": ["GCA_000001405.29", "hg38"],
+        },
+        "annotation": {"source": "RefSeq", "release": "RS_2026_11"},
+        "categories": ["mito", "hemoglobin"],
+    },
+    "GCA_000001405.29__Ensembl-116": {
+        "organism": "Homo sapiens",
+        "taxid": 9606,
+        "assembly": {
+            "accession": "GCA_000001405.29",
+            "name": "GRCh38.p14",
+            "aliases": ["GCF_000001405.40", "hg38"],
+        },
+        "annotation": {"source": "Ensembl", "release": "116"},
+        "categories": ["mito"],
+    },
+}
 
 LISTS = {
     "GCF_000001405.40__RefSeq-RS_2026_11/mito.tsv": [
@@ -47,7 +47,10 @@ LISTS = {
 @pytest.fixture
 def data(tmp_path):
     """Write a small scQCsets-data directory."""
-    (tmp_path / "references.yaml").write_text(MANIFEST)
+    (tmp_path / "references.yaml").write_text("categories: {}\n")
+    (tmp_path / "references").mkdir()
+    for bundle, ref in REFERENCES.items():
+        (tmp_path / "references" / f"{bundle}.yaml").write_text(yaml.safe_dump(ref))
     for name, rows in LISTS.items():
         path = tmp_path / "bundles" / name
         path.parent.mkdir(parents=True, exist_ok=True)
