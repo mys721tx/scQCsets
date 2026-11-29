@@ -19,8 +19,10 @@ from typing import Any
 
 import yaml
 
-DATA_RELEASE: str | None = None
-DATA_SHA256: str | None = None
+DATA_RELEASE: str | None = "v0.1.0"
+DATA_SHA256: str | None = (
+    "fd18fc7d1714eead18eb938d8bcc148be77a44d348233085fbf94bcbb8cd3443"
+)
 RELEASE_URL = (
     "https://github.com/mys721tx/scQCsets-data/releases/download/"
     "{tag}/scQCsets-data-{tag}.tar.gz"
