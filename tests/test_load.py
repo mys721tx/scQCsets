@@ -8,8 +8,9 @@ ENSEMBL = "GCA_000001405.29__Ensembl-116"
 
 def test_genomes_lists_bundles(data):
     table = scqcsets.genomes(data)
-    assert list(table["bundle"]) == [REFSEQ, ENSEMBL]
-    assert table.loc[1, "release"] == "116"
+    assert sorted(table["bundle"]) == sorted([REFSEQ, ENSEMBL])
+    releases = dict(zip(table["bundle"], table["release"], strict=True))
+    assert releases[ENSEMBL] == "116"
 
 
 def test_load_by_bundle_id(data):

@@ -21,9 +21,9 @@ from typing import Any
 
 import yaml
 
-DATA_RELEASE: str | None = "v0.1.0"
+DATA_RELEASE: str | None = "v0.2.0"
 DATA_SHA256: str | None = (
-    "fd18fc7d1714eead18eb938d8bcc148be77a44d348233085fbf94bcbb8cd3443"
+    "defda0d18de3e26cf07d213572a5788c9df7dd1b41ea70bbced98ab5dbfe8672"
 )
 ATTEMPTS = 10
 RELEASE_URL = (
@@ -148,6 +148,15 @@ def data_dir(path: str | os.PathLike | None = None) -> Path:
 
 @lru_cache
 def manifest(path: Path) -> dict[str, Any]:
-    """Return the parsed references.yaml of a data directory."""
+    """Return the manifest of a data directory.
+
+    references.yaml holds the shared settings. Each file of references/
+    holds one reference genome. Its name is the bundle ID.
+    """
     with open(path / "references.yaml", encoding="utf-8") as handle:
-        return yaml.safe_load(handle)
+        data = yaml.safe_load(handle) or {}
+    data["references"] = {
+        file.name.removesuffix(".yaml"): yaml.safe_load(file.read_text("utf-8"))
+        for file in sorted((path / "references").glob("*.yaml"))
+    }
+    return data
