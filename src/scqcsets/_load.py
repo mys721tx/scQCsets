@@ -78,6 +78,23 @@ def resolve(genome: str, source: str | None, references: dict) -> str:
     raise ValueError(f"{genome!r} matches several bundles: {listed}. Pass source.")
 
 
+def select(
+    genome: str,
+    source: str | None,
+    categories: Iterable[str] | None,
+    root: os.PathLike,
+) -> tuple[str, list[str]]:
+    """Return the bundle of a genome and the categories to load from it."""
+    references = manifest(root)["references"]
+    bundle = resolve(genome, source, references)
+    available = list(references[bundle]["categories"])
+    wanted = available if categories is None else list(categories)
+    if missing := [name for name in wanted if name not in available]:
+        listed = ", ".join(available)
+        raise KeyError(f"{bundle} has no {', '.join(missing)} list. It has {listed}.")
+    return bundle, wanted
+
+
 def is_pseudogene(biotype: pd.Series) -> pd.Series:
     """Return which biotypes name a pseudogene.
 
@@ -113,14 +130,7 @@ def load(
     each.
     """
     root = data_dir(path)
-    references = manifest(root)["references"]
-    bundle = resolve(genome, source, references)
-    available = list(references[bundle]["categories"])
-    wanted = available if categories is None else list(categories)
-    if missing := [name for name in wanted if name not in available]:
-        listed = ", ".join(available)
-        raise KeyError(f"{bundle} has no {', '.join(missing)} list. It has {listed}.")
-
+    bundle, wanted = select(genome, source, categories, root)
     frames = []
     for category in wanted:
         frame = pd.read_csv(

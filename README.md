@@ -24,6 +24,27 @@ as `hg38`. Pass `source` when several annotations share the assembly.
 `biotypes` keeps only the given biotypes. The result has the columns
 `gene_id`, `Name`, `biotype`, and `category`.
 
+### With scanpy
+
+`annotate` adds a boolean column to `adata.var` for each list. The
+columns are `mt`, `ribo`, `hb`, and `mito_ribo`.
+
+```python
+import scanpy as sc
+import scqcsets
+
+scqcsets.annotate(adata, "GRCh38", source="Ensembl", key="gene_ids")
+sc.pp.calculate_qc_metrics(adata, qc_vars=["mt", "ribo", "hb"], out=False, log1p=True)
+```
+
+`key` names the `adata.var` column with gene IDs. Cell Ranger writes it as
+`gene_ids`. Without `key`, `annotate` matches `adata.var_names`. It picks
+gene IDs or symbols by which matches more genes. Matching symbols warns.
+`columns` renames the columns. scanpy 1.13 deprecates `inplace=True` in
+`calculate_qc_metrics`. Use `out=False` instead.
+
+### Data
+
 Each scqcsets release pins a scQCsets-data release. The first call
 downloads it into a cache directory. `SCQCSETS_CACHE` moves the cache. To
 read a local scQCsets-data checkout instead, set `SCQCSETS_DATA` or pass
