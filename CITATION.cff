@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: scQCsets
+message: >-
+  If you use this software, please cite it using the metadata
+  from this file. Please also cite the gene lists it loads.
+type: software
+authors:
+  - given-names: Yishen
+    family-names: Miao
+    email: ymiao@mednet.ucla.edu
+    affiliation: "University of California, Los Angeles"
+    orcid: "https://orcid.org/0000-0001-7868-7402"
+repository-code: "https://github.com/mys721tx/scQCsets"
+abstract: >-
+  A Python library that loads single-cell quality-control
+  gene lists for each reference genome.
+keywords:
+  - single-cell
+  - quality control
+  - scRNA-seq
+  - gene sets
+license: GPL-3.0-or-later
+references:
+  - type: data
+    title: scQCsets-data
+    authors:
+      - given-names: Yishen
+        family-names: Miao
+        orcid: "https://orcid.org/0000-0001-7868-7402"
+    doi: 10.5281/zenodo.24658673
+    repository-code: "https://github.com/mys721tx/scQCsets-data"
+    license: CC-BY-4.0
