@@ -39,6 +39,11 @@ pythonpath = ["src"]
 # Black formats. Ruff only lints.
 [tool.black]
 
+[tool.ruff]
+# pre-commit passes files by name. force-exclude keeps them under the
+# exclude settings.
+force-exclude = true
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 # Black decides line length.
