@@ -7,7 +7,7 @@ name = "scqcsets"
 version = "0.0.1"
 description = "Single-cell quality-control gene lists for each reference genome."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "Yishen Miao" }]
