@@ -4,18 +4,21 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scqcsets"
-version = "0.0.1"
+dynamic = ["version"]
 description = "Single-cell quality-control gene lists for each reference genome."
 readme = "README.md"
 requires-python = ">=3.13"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "Yishen Miao" }]
-keywords = ["single-cell", "quality control", "scRNA-seq", "genomics"]
+keywords = ["single-cell", "quality control", "scRNA-seq", "genomics", "anndata", "scanpy"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 dependencies = ["pandas>=2.0", "pyyaml>=6.0"]
@@ -26,8 +29,11 @@ Repository = "https://github.com/mys721tx/scQCsets"
 Issues = "https://github.com/mys721tx/scQCsets/issues"
 "Gene lists" = "https://github.com/mys721tx/scQCsets-data"
 
+[tool.hatch.version]
+path = "src/scqcsets/__init__.py"
+
 [tool.hatch.build.targets.sdist]
-include = ["src/scqcsets", "README.md", "LICENSE", "pyproject.toml"]
+include = ["src/scqcsets", "README.md", "LICENSE", "CITATION.cff", "pyproject.toml"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/scqcsets"]
